@@ -36,6 +36,7 @@ BuildRequires:	rpm-helper
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	make
+BuildRequires:	cmake
 BuildRequires:	tommath-devel
 BuildRequires:	tomcrypt-devel
 BuildRequires:	libtool
