@@ -1,18 +1,20 @@
 %global build_ldflags %{build_ldflags} -Wl,--undefined-version
 %define		major 2
+# libfbclient.so file version is Major.Minor.Rev, not the build number.
+%define		sover 5.0.5
 %define		libfbclient %mklibname fbclient
 %define		devfbclient %mklibname fbclient -d
 
 Summary:	Firebird SQL database management system
 Name:		firebird
 #Version:	%{oversion}.33374
-Version:	5.0.4.1812
+Version:	5.0.5.2084
 Release:	1
 Group:		Databases
 License:	MPLv1.1-like
 URL:		https://www.firebirdsql.org/
 #Source0:	https://github.com/FirebirdSQL/firebird/releases/download/v%{oversion}/%{name}-%{version}.tar.gz
-Source0:	https://github.com/FirebirdSQL/firebird/archive/refs/tags/v%{version}/%{name}-%{version}.tar.gz
+Source0:	https://github.com/FirebirdSQL/firebird/archive/refs/tags/v5.0.5/%{name}-%{version}.tar.gz
 Source1:	firebird-logrotate
 Source2:	README.OMV
 Source3:	firebird.conf
@@ -194,7 +196,7 @@ in production systems, under a variety of names, since 1981.
 
 %files -n %{libfbclient}
 %{_libdir}/libfbclient.so.%{major}
-%{_libdir}/libfbclient.so.%{version}
+%{_libdir}/libfbclient.so.%{sover}
 
 #---------------------------------------------------------------------------
 
@@ -298,7 +300,7 @@ in production systems, under a variety of names, since 1981.
 #---------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n firebird-5.0.4
+%autosetup -p1 -n firebird-5.0.5
 
 # Clang on aarch64 doesn't like -p
 if ! echo %{__cc} |grep -q gcc; then
